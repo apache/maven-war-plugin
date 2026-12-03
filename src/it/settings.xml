@@ -42,6 +42,8 @@ under the License.
           <url>file:@project.basedir@/src/it/repo</url>
           <releases>
             <enabled>true</enabled>
+            <!-- the stand-ins carry no checksum files; Maven 4 fails on that by default -->
+            <checksumPolicy>ignore</checksumPolicy>
           </releases>
           <snapshots>
             <enabled>false</enabled>
