@@ -26,7 +26,7 @@ assert explodedDir.isDirectory()
 String[] expectedPaths = [
     "index.html",
     "WEB-INF/classes/org/apache/maven/it0016/Person.class",
-    "WEB-INF/lib/commons-logging-1.0.3.jar",
+    "WEB-INF/lib/compile-lib-1.0.jar",
 ]
 for (String path : expectedPaths) {
     File file = new File(explodedDir, path)
@@ -34,7 +34,7 @@ for (String path : expectedPaths) {
     assert file.exists()
 }
 
-String[] unexpectedPaths = ["WEB-INF/lib/servlet-api-2.4.jar",]
+String[] unexpectedPaths = ["WEB-INF/lib/provided-lib-1.0.jar",]
 for (String path : unexpectedPaths) {
     File file = new File(explodedDir, path)
     System.out.println("Checking for absence of " + file)
@@ -47,7 +47,7 @@ assert warFile.isFile()
 
 JarFile war = new JarFile(warFile)
 
-String[] includedEntries = ["WEB-INF/classes/org/apache/maven/it0016/Person.class", "WEB-INF/lib/commons-logging-1.0.3.jar",]
+String[] includedEntries = ["WEB-INF/classes/org/apache/maven/it0016/Person.class", "WEB-INF/lib/compile-lib-1.0.jar",]
 for (String included : includedEntries) {
     System.out.println("Checking for existence of " + included)
     assert war.getEntry(included) != null

@@ -36,15 +36,15 @@ under the License.
 
   <dependencies>
     <dependency>
-      <groupId>javax.servlet</groupId>
-      <artifactId>servlet-api</artifactId>
-      <version>2.4</version>
+      <groupId>localhost</groupId>
+      <artifactId>provided-lib</artifactId>
+      <version>1.0</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
-      <groupId>commons-logging</groupId>
-      <artifactId>commons-logging</artifactId>
-      <version>1.0.3</version>
+      <groupId>localhost</groupId>
+      <artifactId>compile-lib</artifactId>
+      <version>1.0</version>
     </dependency>
   </dependencies>
   
