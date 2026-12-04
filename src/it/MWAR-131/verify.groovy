@@ -47,22 +47,22 @@ try
   }
 
   // Make sure dependencies of the -classes jar are included in WEB-INF/lib of the second webapp
-  File strutsJar = new File( basedir,
-      "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/struts-core-1.3.9.jar");
+  File directJar = new File( basedir,
+      "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/direct-lib-1.0.jar");
 
-  if ( !strutsJar.exists() || strutsJar.isDirectory() )
+  if ( !directJar.exists() || directJar.isDirectory() )
   {
-      System.err.println( "The Struts 1.3.9 jar file is missing or is a directory." );
+      System.err.println( "The direct-lib 1.0 jar file is missing or is a directory." );
       return false;
   }
 
   // Make sure transitive dependencies of the -classes jar are included in WEB-INF/lib of the second webapp
-  File digesterJar = new File( basedir,
-      "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/commons-digester-1.8.jar");
+  File transitiveJar = new File( basedir,
+      "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/transitive-lib-1.0.jar");
 
-  if ( !digesterJar.exists() || digesterJar.isDirectory() )
+  if ( !transitiveJar.exists() || transitiveJar.isDirectory() )
   {
-      System.err.println( "The Commons Digester 1.8 jar file is missing or is a directory." );
+      System.err.println( "The transitive-lib 1.0 jar file is missing or is a directory." );
       return false;
   }
 

@@ -40,9 +40,9 @@ under the License.
       <scope>test</scope>
     </dependency>
     <dependency>
-        <groupId>org.apache.struts</groupId>
-        <artifactId>struts-core</artifactId>
-        <version>1.3.9</version>
+        <groupId>localhost</groupId>
+        <artifactId>direct-lib</artifactId>
+        <version>1.0</version>
     </dependency>
   </dependencies>
   <build>

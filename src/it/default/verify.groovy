@@ -35,7 +35,7 @@ try
     String[] expectedPaths = [
             "index.html",
             "WEB-INF/classes/org/apache/maven/it0016/Person.class",
-            "WEB-INF/lib/commons-logging-1.0.3.jar",
+            "WEB-INF/lib/compile-lib-1.0.jar",
     ];
     for ( String path : expectedPaths )
     {
@@ -49,7 +49,7 @@ try
     }
 
     String[] unexpectedPaths = [
-            "WEB-INF/lib/servlet-api-2.4.jar",
+            "WEB-INF/lib/provided-lib-1.0.jar",
     ];
     for ( String path : unexpectedPaths )
     {
@@ -74,7 +74,7 @@ try
 
     String[] includedEntries = [
         "WEB-INF/classes/org/apache/maven/it0016/Person.class",
-        "WEB-INF/lib/commons-logging-1.0.3.jar",
+        "WEB-INF/lib/compile-lib-1.0.jar",
     ];
     for ( String included : includedEntries )
     {
