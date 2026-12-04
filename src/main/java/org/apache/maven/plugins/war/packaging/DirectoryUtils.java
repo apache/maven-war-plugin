@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-package org.apache.maven.plugins.war.util;
+package org.apache.maven.plugins.war.packaging;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -26,8 +26,10 @@ import org.apache.maven.plugin.MojoExecutionException;
 
 /**
  * Helper class to handle directories.
+ * The class is package private on purpose, because it only exists to avoid duplicate code of a functionality that is not in focus of the plugin, but also not available in any dependency of the plugin.
+ * So we want to avoid that others misuse the plugin to access this class.
  */
-public class DirectoryUtils {
+class DirectoryUtils {
 
     /**
      * Creates a directory if it does not exist (at all).
@@ -36,7 +38,7 @@ public class DirectoryUtils {
      * @throws MojoExecutionException if the path already exists but is not a directory, or if the directory
      *  does not exist <b>and</b> could not be created
      */
-    public static void createDirectoryIfNotExists(Path toBeCreated) throws MojoExecutionException {
+    static void createDirectoryIfNotExists(Path toBeCreated) throws MojoExecutionException {
         if (Files.exists(toBeCreated)) {
             if (!Files.isDirectory(toBeCreated)) {
                 throw new MojoExecutionException("Could not create directory " + toBeCreated

@@ -16,7 +16,7 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-package org.apache.maven.plugins.war.util;
+package org.apache.maven.plugins.war.packaging;
 
 import java.io.IOException;
 import java.nio.file.Files;
