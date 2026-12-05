@@ -52,9 +52,7 @@ public class ClassesPackagingTask extends AbstractWarPackagingTask {
     @Override
     public void performPackaging(WarPackagingContext context) throws MojoExecutionException {
         final File webappClassesDirectory = new File(context.getWebappDirectory(), CLASSES_PATH);
-        if (!webappClassesDirectory.exists()) {
-            webappClassesDirectory.mkdirs();
-        }
+        DirectoryUtils.createDirectoryIfNotExists(webappClassesDirectory.toPath());
 
         if (context.getClassesDirectory().exists()
                 && !context.getClassesDirectory().equals(webappClassesDirectory)) {

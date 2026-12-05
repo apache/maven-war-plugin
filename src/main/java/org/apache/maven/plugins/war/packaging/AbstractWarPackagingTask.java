@@ -21,6 +21,7 @@ package org.apache.maven.plugins.war.packaging;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.util.List;
 
@@ -260,7 +261,8 @@ public abstract class AbstractWarPackagingTask implements WarPackagingTask {
                     encoding = context.getResourceEncoding();
                 }
                 // fix for MWAR-36, ensures that the parent dir are created first
-                targetFile.getParentFile().mkdirs();
+                final Path parentDir = targetFile.toPath().getParent();
+                DirectoryUtils.createDirectoryIfNotExists(parentDir);
 
                 context.getMavenFileFilter().copyFile(file, targetFile, true, context.getFilterWrappers(), encoding);
             } catch (MavenFilteringException e) {

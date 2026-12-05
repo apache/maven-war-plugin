@@ -78,9 +78,9 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
 
         // Prepare the INF directories
         File webinfDir = new File(context.getWebappDirectory(), WEB_INF_PATH);
-        webinfDir.mkdirs();
+        DirectoryUtils.createDirectoryIfNotExists(webinfDir.toPath());
         File metainfDir = new File(context.getWebappDirectory(), META_INF_PATH);
-        metainfDir.mkdirs();
+        DirectoryUtils.createDirectoryIfNotExists(metainfDir.toPath());
 
         handleWebResources(context);
 
