@@ -27,6 +27,7 @@ import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.war.Overlay;
 import org.apache.maven.plugins.war.util.PathSet;
+import org.apache.maven.shared.filtering.ChangeDetection;
 import org.apache.maven.shared.filtering.MavenFilteringException;
 import org.codehaus.plexus.util.DirectoryScanner;
 
@@ -218,7 +219,8 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
                                     new File(webinfDir, "web.xml"),
                                     true,
                                     context.getFilterWrappers(),
-                                    getEncoding(webXml));
+                                    getEncoding(webXml),
+                                    ChangeDetection.CONTENT);
                 } else {
                     copyFile(context, webXml, new File(webinfDir, "web.xml"), "WEB-INF/web.xml", true);
                 }
@@ -234,7 +236,8 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
                                     new File(webinfDir, "web.xml"),
                                     true,
                                     context.getFilterWrappers(),
-                                    getEncoding(defaultWebXml));
+                                    getEncoding(defaultWebXml),
+                                    ChangeDetection.CONTENT);
                 }
             }
 
@@ -252,7 +255,8 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
                                     new File(metainfDir, xmlFileName),
                                     true,
                                     context.getFilterWrappers(),
-                                    getEncoding(containerConfigXML));
+                                    getEncoding(containerConfigXML),
+                                    ChangeDetection.CONTENT);
                 } else {
                     copyFile(
                             context,

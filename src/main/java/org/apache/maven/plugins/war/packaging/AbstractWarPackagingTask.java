@@ -30,6 +30,7 @@ import org.apache.maven.artifact.Artifact;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugins.war.util.PathSet;
 import org.apache.maven.plugins.war.util.WebappStructure;
+import org.apache.maven.shared.filtering.ChangeDetection;
 import org.apache.maven.shared.filtering.MavenFilteringException;
 import org.codehaus.plexus.archiver.ArchiverException;
 import org.codehaus.plexus.archiver.UnArchiver;
@@ -264,7 +265,9 @@ public abstract class AbstractWarPackagingTask implements WarPackagingTask {
                 final Path parentDir = targetFile.toPath().getParent();
                 DirectoryUtils.createDirectoryIfNotExists(parentDir);
 
-                context.getMavenFileFilter().copyFile(file, targetFile, true, context.getFilterWrappers(), encoding);
+                context.getMavenFileFilter()
+                        .copyFile(
+                                file, targetFile, true, context.getFilterWrappers(), encoding, ChangeDetection.CONTENT);
             } catch (MavenFilteringException e) {
                 throw new MojoExecutionException(e.getMessage(), e);
             }
