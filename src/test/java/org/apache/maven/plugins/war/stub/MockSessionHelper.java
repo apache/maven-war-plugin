@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.maven.api.Artifact;
+import org.apache.maven.api.Dependency;
 import org.apache.maven.api.DependencyScope;
 import org.apache.maven.api.DownloadedArtifact;
 import org.apache.maven.api.Node;
@@ -67,7 +68,7 @@ public final class MockSessionHelper {
         List<Node> nodes = new ArrayList<>();
         for (AbstractArtifactStub artifact : artifacts) {
             Node node = mock(Node.class);
-            org.apache.maven.api.Dependency dep = mock(org.apache.maven.api.Dependency.class);
+            Dependency dep = mock(Dependency.class);
             lenient().when(dep.getGroupId()).thenReturn(artifact.getGroupId());
             lenient().when(dep.getArtifactId()).thenReturn(artifact.getArtifactId());
             lenient().when(dep.getVersion()).thenReturn(artifact.getVersion());

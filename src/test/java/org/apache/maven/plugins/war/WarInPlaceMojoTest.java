@@ -18,6 +18,8 @@
  */
 package org.apache.maven.plugins.war;
 
+import javax.inject.Provider;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -53,12 +55,12 @@ public class WarInPlaceMojoTest {
     @Provides
     @SuppressWarnings("unused")
     ArchiverManager archiverManager() {
-        Map<String, javax.inject.Provider<Archiver>> archivers = new HashMap<>();
+        Map<String, Provider<Archiver>> archivers = new HashMap<>();
         archivers.put("war", WarArchiver::new);
         archivers.put("jar", JarArchiver::new);
         archivers.put("zip", ZipArchiver::new);
         archivers.put("dir", DirectoryArchiver::new);
-        Map<String, javax.inject.Provider<UnArchiver>> unArchivers = new HashMap<>();
+        Map<String, Provider<UnArchiver>> unArchivers = new HashMap<>();
         unArchivers.put("war", WarUnArchiver::new);
         unArchivers.put("jar", JarUnArchiver::new);
         unArchivers.put("zip", ZipUnArchiver::new);
