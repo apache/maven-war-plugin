@@ -20,6 +20,7 @@ package org.apache.maven.plugins.war.packaging;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 
 import org.apache.maven.api.plugin.MojoException;
 
@@ -29,7 +30,7 @@ import org.apache.maven.api.plugin.MojoException;
 public class CopyUserManifestTask extends AbstractWarPackagingTask {
 
     public void performPackaging(WarPackagingContext context) throws MojoException {
-        java.nio.file.Path manifestPath = context.getArchive().getManifestFile();
+        Path manifestPath = context.getArchive().getManifestFile();
         File userManifest = manifestPath != null ? manifestPath.toFile() : null;
         if (userManifest != null) {
 

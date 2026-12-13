@@ -18,6 +18,8 @@
  */
 package org.apache.maven.plugins.war;
 
+import javax.inject.Provider;
+
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -62,12 +64,12 @@ class Providers {
 
     @Provides
     static ArchiverManager archiverManager() {
-        Map<String, javax.inject.Provider<Archiver>> archivers = new HashMap<>();
+        Map<String, Provider<Archiver>> archivers = new HashMap<>();
         archivers.put("jar", JarArchiver::new);
         archivers.put("war", WarArchiver::new);
         archivers.put("zip", ZipArchiver::new);
 
-        Map<String, javax.inject.Provider<UnArchiver>> unarchivers = new HashMap<>();
+        Map<String, Provider<UnArchiver>> unarchivers = new HashMap<>();
         unarchivers.put("jar", JarUnArchiver::new);
         unarchivers.put("war", WarUnArchiver::new);
         unarchivers.put("zip", ZipUnArchiver::new);
