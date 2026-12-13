@@ -18,7 +18,8 @@
  */
 package org.apache.maven.plugins.war;
 
-import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import org.apache.maven.api.plugin.testing.InjectMojo;
 import org.apache.maven.api.plugin.testing.MojoParameter;
@@ -55,17 +56,17 @@ public class WarInPlaceMojoTest {
         mojo.execute();
 
         // validate operation
-        File webAppSource = mojo.getWarSourceDirectory();
-        File expectedWebSourceFile = new File(webAppSource, "pansit.jsp");
-        File expectedWebSource2File = new File(webAppSource, "org/web/app/last-exile.jsp");
-        File expectedWebResourceFile = new File(webAppSource, "pix/panis_na.jpg");
-        File expectedWEBINFDir = new File(webAppSource, "WEB-INF");
-        File expectedMETAINFDir = new File(webAppSource, "META-INF");
+        Path webAppSource = mojo.getWarSourceDirectory().toPath();
+        Path expectedWebSourceFile = webAppSource.resolve("pansit.jsp");
+        Path expectedWebSource2File = webAppSource.resolve("org/web/app/last-exile.jsp");
+        Path expectedWebResourceFile = webAppSource.resolve("pix/panis_na.jpg");
+        Path expectedWEBINFDir = webAppSource.resolve("WEB-INF");
+        Path expectedMETAINFDir = webAppSource.resolve("META-INF");
 
-        assertTrue(expectedWebSourceFile.exists(), "source files not found: " + expectedWebSourceFile);
-        assertTrue(expectedWebSource2File.exists(), "source files not found: " + expectedWebSource2File);
-        assertTrue(expectedWebResourceFile.exists(), "resources doesn't exist: " + expectedWebResourceFile);
-        assertTrue(expectedWEBINFDir.exists(), "WEB-INF not found");
-        assertTrue(expectedMETAINFDir.exists(), "META-INF not found");
+        assertTrue(Files.exists(expectedWebSourceFile), "source files not found: " + expectedWebSourceFile);
+        assertTrue(Files.exists(expectedWebSource2File), "source files not found: " + expectedWebSource2File);
+        assertTrue(Files.exists(expectedWebResourceFile), "resources doesn't exist: " + expectedWebResourceFile);
+        assertTrue(Files.exists(expectedWEBINFDir), "WEB-INF not found");
+        assertTrue(Files.exists(expectedMETAINFDir), "META-INF not found");
     }
 }
