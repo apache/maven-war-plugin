@@ -19,6 +19,8 @@
 package org.apache.maven.plugins.war;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
@@ -104,18 +106,18 @@ public class WarZipTest {
 
         mojo.execute();
 
-        File webAppDirectory = mojo.getWebappDirectory();
-        File foo = new File(webAppDirectory, "foo.txt");
-        assertTrue(foo.exists(), "foo.txt not exists");
-        assertTrue(foo.isFile(), "foo.txt not a file");
+        Path webAppDirectory = mojo.getWebappDirectory().toPath();
+        Path foo = webAppDirectory.resolve("foo.txt");
+        assertTrue(Files.exists(foo), "foo.txt not exists");
+        assertTrue(Files.isRegularFile(foo), "foo.txt not a file");
 
-        File barDirectory = new File(webAppDirectory, "bar");
-        assertTrue(barDirectory.exists(), "bar directory not exists");
-        assertTrue(barDirectory.isDirectory(), "bar not a directory");
+        Path barDirectory = webAppDirectory.resolve("bar");
+        assertTrue(Files.exists(barDirectory), "bar directory not exists");
+        assertTrue(Files.isDirectory(barDirectory), "bar not a directory");
 
-        File bar = new File(barDirectory, "bar.txt");
-        assertTrue(bar.exists(), "bar/bar.txt not exists");
-        assertTrue(bar.isFile(), "bar/bar.txt not a file");
+        Path bar = barDirectory.resolve("bar.txt");
+        assertTrue(Files.exists(bar), "bar/bar.txt not exists");
+        assertTrue(Files.isRegularFile(bar), "bar/bar.txt not a file");
     }
 
     @InjectMojo(goal = "war", pom = "src/test/resources/unit/warziptest/war-with-zip.xml")
@@ -152,18 +154,18 @@ public class WarZipTest {
 
         mojo.execute();
 
-        File webAppDirectory = mojo.getWebappDirectory();
-        File foo = new File(webAppDirectory.getPath() + File.separatorChar + "overridePath", "foo.txt");
-        assertTrue(foo.exists(), "foo.txt not exists");
-        assertTrue(foo.isFile(), "foo.txt not a file");
+        Path overridePath = mojo.getWebappDirectory().toPath().resolve("overridePath");
+        Path foo = overridePath.resolve("foo.txt");
+        assertTrue(Files.exists(foo), "foo.txt not exists");
+        assertTrue(Files.isRegularFile(foo), "foo.txt not a file");
 
-        File barDirectory = new File(webAppDirectory.getPath() + File.separatorChar + "overridePath", "bar");
-        assertTrue(barDirectory.exists(), "bar directory not exists");
-        assertTrue(barDirectory.isDirectory(), "bar not a directory");
+        Path barDirectory = overridePath.resolve("bar");
+        assertTrue(Files.exists(barDirectory), "bar directory not exists");
+        assertTrue(Files.isDirectory(barDirectory), "bar not a directory");
 
-        File bar = new File(barDirectory, "bar.txt");
-        assertTrue(bar.exists(), "bar/bar.txt not exists");
-        assertTrue(bar.isFile(), "bar/bar.txt not a file");
+        Path bar = barDirectory.resolve("bar.txt");
+        assertTrue(Files.exists(bar), "bar/bar.txt not exists");
+        assertTrue(Files.isRegularFile(bar), "bar/bar.txt not a file");
     }
 
     @InjectMojo(goal = "war", pom = "src/test/resources/unit/warziptest/war-with-zip.xml")
@@ -238,16 +240,17 @@ public class WarZipTest {
     }
 
     private void assertZipContentNotHere(File webAppDirectory) {
-        File foo = new File(webAppDirectory.getPath() + File.separatorChar + "overridePath", "foo.txt");
-        assertFalse(foo.exists(), "foo.txt exists");
-        assertFalse(foo.isFile(), "foo.txt a file");
+        Path overridePath = webAppDirectory.toPath().resolve("overridePath");
+        Path foo = overridePath.resolve("foo.txt");
+        assertFalse(Files.exists(foo), "foo.txt exists");
+        assertFalse(Files.isRegularFile(foo), "foo.txt a file");
 
-        File barDirectory = new File(webAppDirectory.getPath() + File.separatorChar + "overridePath", "bar");
-        assertFalse(barDirectory.exists(), "bar directory exists");
-        assertFalse(barDirectory.isDirectory(), "bar is a directory");
+        Path barDirectory = overridePath.resolve("bar");
+        assertFalse(Files.exists(barDirectory), "bar directory exists");
+        assertFalse(Files.isDirectory(barDirectory), "bar is a directory");
 
-        File bar = new File(barDirectory, "bar.txt");
-        assertFalse(bar.exists(), "bar/bar.txt exists");
-        assertFalse(bar.isFile(), "bar/bar.txt is a file");
+        Path bar = barDirectory.resolve("bar.txt");
+        assertFalse(Files.exists(bar), "bar/bar.txt exists");
+        assertFalse(Files.isRegularFile(bar), "bar/bar.txt is a file");
     }
 }
