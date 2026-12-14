@@ -194,16 +194,15 @@ public class OverlayManager {
 
     /**
      * Whether the artifact is a direct dependency of the project. Direct dependencies have the
-     * two-element dependency trail {@code [project, artifact]}; a null trail means the trail was not
-     * recorded (e.g. in tests), in which case the artifact is treated as direct so behaviour matches
-     * the old {@code getDependencyArtifacts()} fallback.
+     * two-element dependency trail {@code [project, artifact]}; artifacts reached only transitively
+     * have a longer trail and are not considered overlays of the project.
      *
      * @param artifact the artifact to check
      * @return true if the artifact is a direct dependency
      */
     private static boolean isDirectDependency(Artifact artifact) {
         List<String> trail = artifact.getDependencyTrail();
-        return trail == null || trail.size() == 2;
+        return trail != null && trail.size() == 2;
     }
 
     /**

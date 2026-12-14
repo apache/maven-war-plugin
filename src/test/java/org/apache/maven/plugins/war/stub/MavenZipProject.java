@@ -40,11 +40,6 @@ public class MavenZipProject extends MavenProject4CopyConstructor {
         return this.artifacts;
     }
 
-    @Override
-    public Set<Artifact> getDependencyArtifacts() {
-        return this.artifacts;
-    }
-
     public void addArtifact(Artifact artifact) {
         this.artifacts.add(artifact);
     }

@@ -21,6 +21,7 @@ package org.apache.maven.plugins.war;
 import javax.inject.Inject;
 
 import java.io.File;
+import java.util.Arrays;
 
 import org.apache.maven.api.plugin.testing.InjectMojo;
 import org.apache.maven.api.plugin.testing.MojoExtension;
@@ -194,7 +195,10 @@ public class WarZipTest {
     private Artifact buildZipArtifact() throws Exception {
         File zipFile =
                 new File(new File(MojoExtension.getBasedir(), "target/test-classes/unit/warziptest"), "foobar.zip");
-        return new ZipArtifactStub("src/test/resources/unit/warziptest", artifactHandler, zipFile);
+        ZipArtifactStub artifact = new ZipArtifactStub("src/test/resources/unit/warziptest", artifactHandler, zipFile);
+        // direct dependency: two-element dependency trail [project, artifact]
+        artifact.setDependencyTrail(Arrays.asList("maven-war-plugin-test", "zipGroupId:zipId:zip"));
+        return artifact;
     }
 
     private void assertZipContentNotHere(File webAppDirectory) {
