@@ -29,11 +29,11 @@ File classesJar = new File( basedir,
 assert classesJar.exists() && !classesJar.isDirectory() : "The -classes jar file is missing or is a directory."
 
 // Make sure dependencies of the -classes jar are included in WEB-INF/lib of the second webapp
-File strutsJar = new File( basedir,
-        "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/struts-core-1.3.9.jar")
-assert strutsJar.exists() && !strutsJar.isDirectory() : "The Struts 1.3.9 jar file is missing or is a directory."
+File directJar = new File( basedir,
+        "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/direct-lib-1.0.jar")
+assert directJar.exists() && !directJar.isDirectory() : "The direct-lib 1.0 jar file is missing or is a directory."
 
 // Make sure transitive dependencies of the -classes jar are included in WEB-INF/lib of the second webapp
-File digesterJar = new File( basedir,
-        "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/commons-digester-1.8.jar")
-assert digesterJar.exists() && !digesterJar.isDirectory() : "The Commons Digester 1.8 jar file is missing or is a directory."
+File transitiveJar = new File( basedir,
+        "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/transitive-lib-1.0.jar")
+assert transitiveJar.exists() && !transitiveJar.isDirectory() : "The transitive-lib 1.0 jar file is missing or is a directory."

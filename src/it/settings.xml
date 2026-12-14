@@ -37,6 +37,18 @@ under the License.
             <enabled>true</enabled>
           </snapshots>
         </repository>
+        <repository>
+          <id>it-mock</id>
+          <url>file:@project.basedir@/src/it/repo</url>
+          <releases>
+            <enabled>true</enabled>
+            <!-- the stand-ins carry no checksum files; Maven 4 fails on that by default -->
+            <checksumPolicy>ignore</checksumPolicy>
+          </releases>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+        </repository>
       </repositories>
       <pluginRepositories>
         <pluginRepository>
