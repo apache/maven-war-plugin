@@ -75,7 +75,7 @@
   </distributionManagement>
 
   <properties>
-    <mavenArchiverVersion>3.6.6</mavenArchiverVersion>
+    <mavenArchiverVersion>3.7.0</mavenArchiverVersion>
     <mavenFilteringVersion>3.5.1</mavenFilteringVersion>
     <mavenVersion>3.9.16</mavenVersion>
 
