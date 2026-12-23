@@ -18,13 +18,17 @@
  */
 package org.apache.maven.plugins.war.overlay;
 
+import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
+import org.apache.maven.artifact.handler.DefaultArtifactHandler;
 import org.apache.maven.plugin.testing.stubs.ArtifactStub;
 import org.apache.maven.plugins.war.Overlay;
 import org.apache.maven.plugins.war.stub.MavenProjectArtifactsStub;
 import org.apache.maven.plugins.war.stub.WarArtifactStub;
+import org.apache.maven.plugins.war.stub.ZipArtifactStub;
 import org.junit.jupiter.api.Test;
 
 import static org.apache.maven.plugins.war.Overlay.DEFAULT_EXCLUDES;
@@ -95,6 +99,30 @@ class OverlayManagerTest {
 
         final List<Overlay> overlays = new ArrayList<>();
         overlays.add(new Overlay("test", "test-webapp-2"));
+
+        final Overlay currentProjectOverlay = Overlay.createInstance();
+        assertThrows(
+                InvalidOverlayConfigurationException.class,
+                () -> new OverlayManager(overlays, project, DEFAULT_INCLUDES, DEFAULT_EXCLUDES, currentProjectOverlay));
+    }
+
+    /**
+     * A non-war overlay that is only reachable transitively (three-element dependency trail) must
+     * be rejected: only direct dependencies (two-element trail) are valid overlays.
+     */
+    @Test
+    void testTransitiveNonWarOverlayIsRejected() throws Exception {
+
+        final MavenProjectArtifactsStub project = new MavenProjectArtifactsStub();
+        final ZipArtifactStub transitiveZip =
+                new ZipArtifactStub("", new DefaultArtifactHandler("zip"), new File("transitive.zip"));
+        transitiveZip.setDependencyTrail(Arrays.asList("test-project", "intermediate", "zipGroupId:zipId:zip"));
+        project.addArtifact(transitiveZip);
+
+        final Overlay overlay = new Overlay("zipGroupId", "zipId");
+        overlay.setType("zip");
+        final List<Overlay> overlays = new ArrayList<>();
+        overlays.add(overlay);
 
         final Overlay currentProjectOverlay = Overlay.createInstance();
         assertThrows(
