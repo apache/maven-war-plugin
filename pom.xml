@@ -85,6 +85,8 @@
     <version.groovy-all>2.4.21</version.groovy-all>
 
     <project.build.outputTimestamp>2025-11-24T07:29:33Z</project.build.outputTimestamp>
+    <!-- each IT forks its own Maven; override with -Dinvoker.parallelThreads=N -->
+    <invoker.parallelThreads>0.75C</invoker.parallelThreads>
   </properties>
 
   <dependencyManagement>
@@ -255,6 +257,7 @@
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-invoker-plugin</artifactId>
             <configuration>
+              <mavenOpts>-XX:TieredStopAtLevel=1 -XX:+UseSerialGC</mavenOpts>
               <goals>
                 <goal>clean</goal>
                 <goal>package</goal>
