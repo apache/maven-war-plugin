@@ -23,6 +23,7 @@ import java.io.DataOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.Map;
@@ -45,6 +46,7 @@ import org.apache.maven.plugins.war.stub.MavenProject4CopyConstructor;
 import org.apache.maven.plugins.war.stub.MavenProjectArtifactsStub;
 import org.apache.maven.plugins.war.stub.WarArtifact4CCStub;
 import org.codehaus.plexus.util.IOUtil;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -402,6 +404,53 @@ public class WarMojoTest {
                     "META-INF/maven/org.apache.maven.plugin.test/maven-war-plugin-test/pom.properties"
                 },
                 new String[] {null, null, mojo.getWebXml().getName(), null, null, null, null});
+    }
+
+    @InjectMojo(goal = "war", pom = "src/test/resources/unit/warmojotest/plugin-config-primary-artifact.xml")
+    @MojoParameter(
+            name = "classesDirectory",
+            value = "target/test-classes/unit/warmojotest/SimpleWar-test-data/classes/")
+    @MojoParameter(
+            name = "warSourceDirectory",
+            value = "target/test-classes/unit/warmojotest/SimpleWar-test-data/source/")
+    @MojoParameter(name = "webappDirectory", value = "target/test-classes/unit/warmojotest/ManifestUtf8Issue654")
+    @MojoParameter(name = "outputDirectory", value = "target/test-classes/unit/warmojotest/ManifestUtf8Issue654-output")
+    @MojoParameter(
+            name = "webXml",
+            value = "target/test-classes/unit/warmojotest/SimpleWar-test-data/xml-config/web.xml")
+    @MojoParameter(name = "warName", value = "simple")
+    @DisplayName(
+            "characterizesIssue654MultibyteManifestCorruption - characterization test for the defect described in GitHub issue #654")
+    @Test
+    public void characterizesIssue654MultibyteManifestCorruption(WarMojo mojo) throws Exception {
+        WarArtifact4CCStub warArtifact = new WarArtifact4CCStub(getBasedir());
+        MavenProject4CopyConstructor project = new MavenProject4CopyConstructor();
+        project.setArtifact(warArtifact);
+        mojo.setProject(project);
+
+        Map<String, String> manifestEntries = new HashMap<>();
+        manifestEntries.put(
+                "My-Custom-String", "αααααααααααααααααααααααααααββββββββββββββββββββββββββββββββββββγγγγγγγγγγγγγγγ");
+        mojo.getArchive().setManifestEntries(manifestEntries);
+
+        mojo.execute();
+
+        String outputDir = MojoExtension.getVariableValueFromObject(mojo, "outputDirectory")
+                .toString();
+        File expectedJarFile = new File(outputDir, "simple.war");
+        assertJarContent(expectedJarFile, new String[] {"META-INF/MANIFEST.MF"}, new String[] {null});
+
+        try (JarFile jarFile = new JarFile(expectedJarFile)) {
+            String manifest = IOUtil.toString(
+                    jarFile.getInputStream(jarFile.getEntry("META-INF/MANIFEST.MF")), StandardCharsets.UTF_8.name());
+            assertTrue(
+                    manifest.contains("My-Custom-String: "),
+                    "The manifest should contain the multibyte custom attribute");
+            assertTrue(
+                    manifest.contains("\uFFFD"),
+                    "Characterization of https://github.com/apache/maven-war-plugin/issues/654: "
+                            + "the current manifest writer splits a UTF-8 character, producing U+FFFD");
+        }
     }
 
     @InjectMojo(goal = "war", pom = "src/test/resources/unit/warmojotest/plugin-config-primary-artifact.xml")
