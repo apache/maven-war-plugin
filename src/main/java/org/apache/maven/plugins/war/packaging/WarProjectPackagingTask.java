@@ -27,8 +27,8 @@ import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.war.Overlay;
 import org.apache.maven.plugins.war.util.PathSet;
+import org.apache.maven.shared.filtering.ChangeDetection;
 import org.apache.maven.shared.filtering.MavenFilteringException;
-import org.apache.maven.shared.utils.StringUtils;
 import org.codehaus.plexus.util.DirectoryScanner;
 
 /**
@@ -79,9 +79,9 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
 
         // Prepare the INF directories
         File webinfDir = new File(context.getWebappDirectory(), WEB_INF_PATH);
-        webinfDir.mkdirs();
+        DirectoryUtils.createDirectoryIfNotExists(webinfDir.toPath());
         File metainfDir = new File(context.getWebappDirectory(), META_INF_PATH);
-        metainfDir.mkdirs();
+        DirectoryUtils.createDirectoryIfNotExists(metainfDir.toPath());
 
         handleWebResources(context);
 
@@ -120,7 +120,7 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
                 throw new MojoExecutionException("The <directory> tag is missing from the <resource> tag.");
             }
 
-            if (!(new File(resource.getDirectory())).isAbsolute()) {
+            if (!new File(resource.getDirectory()).isAbsolute()) {
                 resource.setDirectory(context.getProject().getBasedir() + File.separator + resource.getDirectory());
             }
 
@@ -204,7 +204,7 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
             WarPackagingContext context, File webinfDir, File metainfDir, Boolean failOnMissingWebXml)
             throws MojoFailureException, MojoExecutionException {
         try {
-            if (webXml != null && StringUtils.isNotEmpty(webXml.getName())) {
+            if (webXml != null && (webXml.getName() != null && !webXml.getName().isEmpty())) {
                 if (!webXml.exists() && (failOnMissingWebXml == null || failOnMissingWebXml)) {
                     throw new MojoFailureException("The specified web.xml file '" + webXml + "' does not exist");
                 }
@@ -219,7 +219,8 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
                                     new File(webinfDir, "web.xml"),
                                     true,
                                     context.getFilterWrappers(),
-                                    getEncoding(webXml));
+                                    getEncoding(webXml),
+                                    ChangeDetection.CONTENT);
                 } else {
                     copyFile(context, webXml, new File(webinfDir, "web.xml"), "WEB-INF/web.xml", true);
                 }
@@ -235,11 +236,14 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
                                     new File(webinfDir, "web.xml"),
                                     true,
                                     context.getFilterWrappers(),
-                                    getEncoding(defaultWebXml));
+                                    getEncoding(defaultWebXml),
+                                    ChangeDetection.CONTENT);
                 }
             }
 
-            if (containerConfigXML != null && StringUtils.isNotEmpty(containerConfigXML.getName())) {
+            if (containerConfigXML != null
+                    && (containerConfigXML.getName() != null
+                            && !containerConfigXML.getName().isEmpty())) {
                 String xmlFileName = containerConfigXML.getName();
 
                 context.getWebappStructure().registerFileForced(id, META_INF_PATH + "/" + xmlFileName);
@@ -251,7 +255,8 @@ public class WarProjectPackagingTask extends AbstractWarPackagingTask {
                                     new File(metainfDir, xmlFileName),
                                     true,
                                     context.getFilterWrappers(),
-                                    getEncoding(containerConfigXML));
+                                    getEncoding(containerConfigXML),
+                                    ChangeDetection.CONTENT);
                 } else {
                     copyFile(
                             context,

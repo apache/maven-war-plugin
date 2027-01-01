@@ -59,7 +59,6 @@ import org.apache.maven.shared.filtering.MavenFileFilter;
 import org.apache.maven.shared.filtering.MavenFilteringException;
 import org.apache.maven.shared.filtering.MavenResourcesExecution;
 import org.apache.maven.shared.filtering.MavenResourcesFiltering;
-import org.apache.maven.shared.utils.StringUtils;
 import org.codehaus.plexus.archiver.jar.JarArchiver;
 import org.codehaus.plexus.archiver.manager.ArchiverManager;
 import org.codehaus.plexus.archiver.manager.NoSuchArchiverException;
@@ -420,12 +419,14 @@ public abstract class AbstractWarMojo extends AbstractMojo {
         }
 
         // if webXML is specified, omit the one in the source directory
-        if (webXml != null && StringUtils.isNotEmpty(webXml.getName())) {
+        if (webXml != null && (webXml.getName() != null && !webXml.getName().isEmpty())) {
             excludeList.add("**/WEB-INF/web.xml");
         }
 
         // if contextXML is specified, omit the one in the source directory
-        if (containerConfigXML != null && StringUtils.isNotEmpty(containerConfigXML.getName())) {
+        if (containerConfigXML != null
+                && (containerConfigXML.getName() != null
+                        && !containerConfigXML.getName().isEmpty())) {
             excludeList.add("**/META-INF/" + containerConfigXML.getName());
         }
 
@@ -465,7 +466,7 @@ public abstract class AbstractWarMojo extends AbstractMojo {
      * @throws MojoFailureException in case of failure
      */
     public void buildExplodedWebapp(File webapplicationDirectory) throws MojoExecutionException, MojoFailureException {
-        webapplicationDirectory.mkdirs();
+        createDirectoryIfNotExists(webapplicationDirectory.toPath());
 
         try {
             buildWebapp(project, webapplicationDirectory);
@@ -571,6 +572,29 @@ public abstract class AbstractWarMojo extends AbstractMojo {
             }
         }
         return packagingTasks;
+    }
+
+    /**
+     * Creates a directory if it does not exist (at all).
+     * <b>Duplicated as a private methode on purpose to avoid public accessibility of the DirectoryUtils</b>.
+     *
+     * @param toBeCreated The directory to create
+     * @throws MojoExecutionException if the path already exists but is not a directory, or if the directory
+     *  does not exist <b>and</b> could not be created
+     */
+    private void createDirectoryIfNotExists(Path toBeCreated) throws MojoExecutionException {
+        if (Files.exists(toBeCreated)) {
+            if (!Files.isDirectory(toBeCreated)) {
+                throw new MojoExecutionException("Could not create directory " + toBeCreated
+                        + " because a file with the same name already exists");
+            }
+        } else {
+            try {
+                Files.createDirectories(toBeCreated);
+            } catch (IOException e) {
+                throw new MojoExecutionException("Could not create directory " + toBeCreated, e);
+            }
+        }
     }
 
     /**

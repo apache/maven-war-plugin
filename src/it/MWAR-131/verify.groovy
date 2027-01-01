@@ -1,0 +1,39 @@
+
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+// Make sure the -classes jar from the first webapp is installed into the local repo
+File localRepoClassesJar = new File(basedir,
+        "../../../target/local-repo/com/example/mwar131-webapp/1.0-SNAPSHOT/mwar131-webapp-1.0-SNAPSHOT-classes.jar")
+assert localRepoClassesJar.exists() && !localRepoClassesJar.isDirectory() : "The -classes jar file is missing or is a directory."
+
+// Make sure the -classes jar is included in WEB-INF/lib of the second webapp
+File classesJar = new File( basedir,
+        "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/mwar131-webapp-1.0-SNAPSHOT-classes.jar")
+assert classesJar.exists() && !classesJar.isDirectory() : "The -classes jar file is missing or is a directory."
+
+// Make sure dependencies of the -classes jar are included in WEB-INF/lib of the second webapp
+File directJar = new File( basedir,
+        "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/direct-lib-1.0.jar")
+assert directJar.exists() && !directJar.isDirectory() : "The direct-lib 1.0 jar file is missing or is a directory."
+
+// Make sure transitive dependencies of the -classes jar are included in WEB-INF/lib of the second webapp
+File transitiveJar = new File( basedir,
+        "mwar131-webapp2/target/mwar131-webapp2/WEB-INF/lib/transitive-lib-1.0.jar")
+assert transitiveJar.exists() && !transitiveJar.isDirectory() : "The transitive-lib 1.0 jar file is missing or is a directory."
