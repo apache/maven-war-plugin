@@ -460,7 +460,7 @@ public abstract class AbstractWarMojo extends AbstractMojo {
      * @throws MojoFailureException in case of failure
      */
     public void buildExplodedWebapp(File webapplicationDirectory) throws MojoExecutionException, MojoFailureException {
-        webapplicationDirectory.mkdirs();
+        createDirectoryIfNotExists(webapplicationDirectory.toPath());
 
         try {
             buildWebapp(project, webapplicationDirectory);
@@ -566,6 +566,29 @@ public abstract class AbstractWarMojo extends AbstractMojo {
             }
         }
         return packagingTasks;
+    }
+
+    /**
+     * Creates a directory if it does not exist (at all).
+     * <b>Duplicated as a private methode on purpose to avoid public accessibility of the DirectoryUtils</b>.
+     *
+     * @param toBeCreated The directory to create
+     * @throws MojoExecutionException if the path already exists but is not a directory, or if the directory
+     *  does not exist <b>and</b> could not be created
+     */
+    private void createDirectoryIfNotExists(Path toBeCreated) throws MojoExecutionException {
+        if (Files.exists(toBeCreated)) {
+            if (!Files.isDirectory(toBeCreated)) {
+                throw new MojoExecutionException("Could not create directory " + toBeCreated
+                        + " because a file with the same name already exists");
+            }
+        } else {
+            try {
+                Files.createDirectories(toBeCreated);
+            } catch (IOException e) {
+                throw new MojoExecutionException("Could not create directory " + toBeCreated, e);
+            }
+        }
     }
 
     /**

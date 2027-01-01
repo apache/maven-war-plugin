@@ -23,6 +23,7 @@ import java.io.FileFilter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
@@ -525,14 +526,13 @@ public class WarOverlaysTest {
         mojo.execute();
 
         File webAppDirectory = (File) getVariableValueFromObject(mojo, "webappDirectory");
-        File contextXml = new File(webAppDirectory, "META-INF/context.xml");
-        assertTrue(contextXml.isFile(), "META-INF/context.xml lost in the overlay process");
+        Path contextXml = webAppDirectory.toPath().resolve("META-INF/context.xml");
+        assertTrue(Files.isRegularFile(contextXml), "META-INF/context.xml lost in the overlay process");
         assertEquals(
                 new String(
-                        Files.readAllBytes(getOverlayFile("overlay-context-xml", "META-INF/context.xml")
-                                .toPath()),
+                        Files.readAllBytes(getOverlayFile("overlay-context-xml", "META-INF/context.xml")),
                         StandardCharsets.UTF_8),
-                new String(Files.readAllBytes(contextXml.toPath()), StandardCharsets.UTF_8));
+                new String(Files.readAllBytes(contextXml), StandardCharsets.UTF_8));
     }
 
     // Helpers
@@ -557,15 +557,15 @@ public class WarOverlaysTest {
      * @throws IOException if an error occurred while reading the files
      */
     private void assertOverlayedFile(File webAppDirectory, String overlayId, String filePath) throws IOException {
-        final File webAppFile = new File(webAppDirectory, filePath);
-        final File overlayFile = getOverlayFile(overlayId, filePath);
+        final Path webAppFile = webAppDirectory.toPath().resolve(filePath);
+        final Path overlayFile = getOverlayFile(overlayId, filePath);
 
         // The predefined files contain only "new line" file endings.
         // This tests fail on Windows as the new created files also contain "carriage return".
         final String webAppFileWithReplacedLineEndings =
-                new String(Files.readAllBytes(webAppFile.toPath()), StandardCharsets.UTF_8).replaceAll("\\r\\n", "\n");
+                new String(Files.readAllBytes(webAppFile), StandardCharsets.UTF_8).replaceAll("\\r\\n", "\n");
         final String overlayFileWithReplacedLineEndings =
-                new String(Files.readAllBytes(overlayFile.toPath()), StandardCharsets.UTF_8).replaceAll("\\r\\n", "\n");
+                new String(Files.readAllBytes(overlayFile), StandardCharsets.UTF_8).replaceAll("\\r\\n", "\n");
 
         assertEquals(
                 overlayFileWithReplacedLineEndings,
@@ -585,12 +585,12 @@ public class WarOverlaysTest {
      * @throws IOException if an error occurred while reading the files
      */
     private void assertDefaultFileContent(String testId, File webAppDirectory, String filePath) throws Exception {
-        final File webAppFile = new File(webAppDirectory, filePath);
+        final Path webAppFile = webAppDirectory.toPath().resolve(filePath);
         //        final File sourceFile = new File(getWebAppSource(testId), filePath);
         final String expectedContent = filePath;
         assertEquals(
                 expectedContent,
-                new String(Files.readAllBytes(webAppFile.toPath()), StandardCharsets.UTF_8),
+                new String(Files.readAllBytes(webAppFile), StandardCharsets.UTF_8),
                 "Wrong content for file " + filePath);
     }
 
@@ -720,14 +720,13 @@ public class WarOverlaysTest {
         return new WarOverlayStub(getBasedir(), id, destFile);
     }
 
-    private File getOverlayFile(String id, String filePath) {
-        final File overlayDir = new File(OVERLAYS_ROOT_DIR, id);
-        final File file = new File(overlayDir, filePath);
+    private Path getOverlayFile(String id, String filePath) {
+        final Path file = OVERLAYS_ROOT_DIR.toPath().resolve(id).resolve(filePath);
 
         // Make sure the file exists
         assertTrue(
-                file.exists(),
-                "Overlay file " + filePath + " does not exist for overlay " + id + " at " + file.getAbsolutePath());
+                Files.exists(file),
+                "Overlay file " + filePath + " does not exist for overlay " + id + " at " + file.toAbsolutePath());
         return file;
     }
 
