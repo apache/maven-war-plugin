@@ -18,6 +18,9 @@
  */
 package org.apache.maven.plugins.war.stub;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 import org.apache.maven.artifact.Artifact;
@@ -29,8 +32,26 @@ import org.apache.maven.plugin.testing.stubs.ArtifactStub;
 public abstract class AbstractArtifactStub extends ArtifactStub {
     protected String basedir;
 
+    /**
+     * Dependency trail of this artifact. Test artifacts are added directly to the project, so the
+     * default is the two-element trail {@code [project, artifact]} of a direct dependency. The
+     * harness {@code ArtifactStub} no-ops {@code setDependencyTrail}, so the setter is overridden
+     * here to make trails settable (e.g. a three-element trail for a transitive dependency).
+     */
+    private List<String> dependencyTrail = new ArrayList<>(Arrays.asList("test-project", "test-artifact"));
+
     public AbstractArtifactStub(String basedir) {
         this.basedir = basedir;
+    }
+
+    @Override
+    public List<String> getDependencyTrail() {
+        return this.dependencyTrail;
+    }
+
+    @Override
+    public void setDependencyTrail(List<String> dependencyTrail) {
+        this.dependencyTrail = dependencyTrail;
     }
 
     @Override

@@ -41,7 +41,6 @@ public class MavenProject4CopyConstructor extends MavenProjectBasicStub {
     private void initializeParentFields() {
         // the pom should be located in the isolated dummy root
         super.setFile(new File(getBasedir(), "pom.xml"));
-        super.setDependencyArtifacts(new HashSet<>());
         super.setArtifacts(new HashSet<>());
         super.setExtensionArtifacts(new HashSet<>());
         super.setRemoteArtifactRepositories(new LinkedList<>());
